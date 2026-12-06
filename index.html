@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISEE Practice Planner | polymathematic</title>
+<style>
+  :root{
+    --pm-blue:#48a8dd; --pm-pink:#ff1eaa; --pm-green:#61b87b; --pm-red:#d1495b;
+    --ink:#011627; --paper:#fdfffc; --gray:#5d6770; --line:#d9dee2; --soft:#f3f7fa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:22px 16px 60px;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.45}
+  .wrap{max-width:820px;margin:0 auto}
+  header{border-bottom:3px solid var(--pm-blue);padding-bottom:12px;margin-bottom:18px}
+  h1{margin:0 0 4px;font-size:1.6rem}
+  h1 span{color:var(--pm-blue);font-weight:600;font-size:1rem;margin-left:6px}
+  h2{font-size:1.1rem;margin:28px 0 8px}
+  p{margin:0 0 10px} .dek{color:var(--gray);margin:0}
+  a{color:#1c7fb8}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+  .controls{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:.82rem;font-weight:600;color:var(--gray);margin-bottom:4px}
+  input[type=date],select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+  button{font:inherit;font-size:.85rem;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--pm-blue)}
+  .msg{border-left:4px solid var(--pm-blue);background:#fff;padding:9px 12px;margin:0 0 14px;border-radius:0 7px 7px 0}
+  .msg.warn{border-left-color:var(--pm-pink)}
+  .bar{height:12px;background:#e3e9ed;border-radius:6px;overflow:hidden;margin-top:8px}
+  .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pm-blue),var(--pm-pink));transition:width .25s}
+  .pct{color:var(--gray);font-size:.88rem}
+  ol.plan{list-style:none;margin:0;padding:0}
+  .day{display:grid;grid-template-columns:28px 108px 1fr;gap:6px 10px;align-items:start;
+    padding:11px 8px;border-bottom:1px solid var(--line)}
+  .day input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--pm-blue)}
+  .when{font-weight:700;font-variant-numeric:tabular-nums;font-size:.92rem}
+  .when small{display:block;font-weight:400;color:var(--gray)}
+  .what b{display:block} .what .mins{color:var(--gray);font-weight:400;font-size:.85rem}
+  .what ul{margin:4px 0 0;padding-left:18px;font-size:.92rem}
+  .day.done .what{color:var(--gray);text-decoration:line-through;text-decoration-color:#b9c2c9}
+  .day.fixed{background:var(--soft)} .day.test{background:var(--ink);color:#fff;border-radius:8px;border:0;margin-top:6px}
+  .day.test .when small{color:#b9c6cf}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    border-radius:4px;padding:1px 6px;margin-right:6px;color:#fff;background:var(--pm-blue);vertical-align:1px}
+  .tag.test{background:var(--pm-pink)} .tag.rev{background:var(--pm-green)}
+  ul.plain{margin:0;padding-left:20px}
+  footer{margin-top:30px;color:var(--gray);font-size:.82rem}
+  @media (max-width:560px){.day{grid-template-columns:28px 1fr}.when{grid-column:2}.what{grid-column:2}}
+  @media print{
+    body{padding:0;font-size:10.5pt} .noprint{display:none!important}
+    .card{background:#fff} .day{break-inside:avoid;padding:7px 4px}
+    .day.test{background:#fff;color:#000;border:1.5px solid #000} a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>ISEE Practice Planner <span>polymathematic ISEE Prep</span></h1>
+  <p class="dek">Enter your test date. The plan works backwards from it.</p>
+</header>
+
+<div class="card noprint">
+  <div class="controls">
+    <div><label for="testdate">My ISEE test date</label><input type="date" id="testdate"></div>
+    <div><label for="pace">Practice days per week</label>
+      <select id="pace"><option value="3">3 days</option><option value="4" selected>4 days</option><option value="5">5 days</option></select></div>
+    <div><button id="print">Print this plan</button> <button id="reset">Clear checkmarks</button></div>
+  </div>
+</div>
+
+<div id="out"></div>
+
+<h2>What you need</h2>
+<ul class="plain">
+  <li>Your four session packets from class, and the two Extra Practice packets (Practice 1: Verbal and Reading; Practice 2: Math).</li>
+  <li>Practice Test 1 (sent with this planner), printed. Mark your answers on the answer sheet at the back and write the essay on the lined pages after it; the answer key is a separate file. A few of its questions were homework in class; do them again anyway. Practice Tests 2 to 6 are there if you want more: take them the same way, one timed section per sitting.</li>
+  <li>A timer, pencils, and a blue or black pen for the essay. No calculator: the ISEE doesn't allow one.</li>
+</ul>
+
+<h2>How to practice</h2>
+<ul class="plain">
+  <li><b>Practice for technique, not for points.</b> A score is a thermometer. The workout is going back through every miss and asking which strategy should have fired.</li>
+  <li>Scratch work on the page, every question: your own word, your plug-in numbers, your line numbers, your crossed-out choices.</li>
+  <li>Time every section. Stop when the timer stops, then finish the rest untimed in a different color so you can see what the clock cost you.</li>
+</ul>
+
+<h2>Test day</h2>
+<ul class="plain">
+  <li>Bring your Verification Letter and a photo ID (a school ID works).</li>
+  <li>Four sharpened #2 pencils, four good erasers, and two black or blue ballpoint pens.</li>
+  <li>A snack and a drink for the breaks.</li>
+  <li>Leave at home: calculator, phone, smartwatch, books, notes.</li>
+  <li>Your Verification Letter has the details for your test site. Read it the week before.</li>
+</ul>
+
+<footer>Checkmarks are saved in this browser on this device. ISEE is a registered trademark of ERB, which is not affiliated with this planner.</footer>
+</div>
+
+<script>
+/* ---------- PLAN LOGIC (pure functions; no page access) ---------- */
+// One entry per sitting, in the order they should be done.
+// pri: 1 = keep no matter what, 2 = drop when time is short, 3 = drop first.
+var TASKS = [
+  {id:"qs",   pri:2, tag:"Technique", mins:30, title:"Quant Strats",
+   steps:["Reread the ISEE Strategy card and the Quant Strats pages in your Session 1 packet.","Practice 2 packet: Questions 1–7. About 7 minutes, then check the key."]},
+  {id:"pi",   pri:1, tag:"Technique", mins:30, title:"Plugging In",
+   steps:["Reread MC Plug In Tech and Good Numbers / Bad Numbers in your Session 1 packet.","Practice 2 packet: Questions 8–13. Write your number and your target on every one."]},
+  {id:"syn",  pri:2, tag:"Technique", mins:25, title:"Synonyms",
+   steps:["Reread the synonym strategies in your Session 2 packet.","Practice 1 packet: Questions 1–10 in 5 minutes. Your own word goes on the page before you look at the choices."]},
+  {id:"sc",   pri:2, tag:"Technique", mins:25, title:"Sentence Completions",
+   steps:["Reread the Sentence Completions pages in your Session 2 packet.","Practice 1 packet: Questions 11–20 in 5 minutes. Underline the clue, circle the direction word."]},
+  {id:"qc",   pri:1, tag:"Technique", mins:35, title:"QC Plug In Tech",
+   steps:["Reread the 10FREN card in your Session 3 packet.","Practice 2 packet: Questions 14–21. Two plug-ins under the columns on every question with a variable."]},
+  {id:"spi",  pri:2, tag:"Technique", mins:35, title:"Special Plug In Techs",
+   steps:["Reread Must Be, Fraction and Percentage, and How Much How Many in your Session 3 packet.","Practice 2 packet: Questions 22–31. Label each one MB, FP or HM before you start it."]},
+  {id:"rc",   pri:1, tag:"Technique", mins:30, title:"Reading Comp",
+   steps:["Reread PQA, Down to Two, and Information vs. Reasoning in your Session 4 packet.","Practice 1 packet: Questions 21–26 in 6 minutes. Line numbers next to every answer."]},
+  {id:"essay",pri:3, tag:"Technique", mins:35, title:"Essay",
+   steps:["Pick a prompt from the Essay Practice card in the Practice 1 packet.","30 minutes, in pen: about 5 to brainstorm and organize, about 25 to write.","Email it to me if you'd like feedback."]},
+  {id:"t-vr", pri:1, tag:"Practice test", mins:40, title:"Practice Test 1: Verbal Reasoning",
+   steps:["Timed: use the time limit printed at the top of the section.","Score it, then go back through every miss and every guess: which strategy should have fired?"]},
+  {id:"t-qr", pri:1, tag:"Practice test", mins:60, title:"Practice Test 1: Quantitative Reasoning",
+   steps:["Timed: use the time limit printed at the top of the section.","Score it and review every miss and every guess. Redo each one with the technique."]},
+  {id:"t-rc", pri:1, tag:"Practice test", mins:60, title:"Practice Test 1: Reading Comprehension",
+   steps:["Timed: use the time limit printed at the top of the section, about 5 minutes a passage.","Score it and review. For each miss, find the lines that prove the right answer."]},
+  {id:"t-ma", pri:1, tag:"Practice test", mins:65, title:"Practice Test 1: Mathematics Achievement",
+   steps:["Timed: use the time limit printed at the top of the section.","Score it and review every miss and every guess."]},
+  {id:"t-es", pri:3, tag:"Practice test", mins:30, title:"Practice Test 1: Essay",
+   steps:["Timed: 30 minutes, in pen, on the topic in Section 5 of Practice Test 1. Write on the lined essay pages at the back."]},
+  {id:"final",pri:1, tag:"Review", mins:30, title:"Final review",
+   steps:["Reread every technique card in your four session packets.","Redo the three practice-test questions that gave you the most trouble.","Nothing new after today."]}
+];
+
+function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+function dayDiff(a, b){ // whole days from a to b
+  return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
+}
+
+// Returns {status, items:[{date, tasks:[...]}], dropped:[...], start, note}
+//   today, test: Date objects; pace: practice days per week (3, 4 or 5).
+// The day before the test is always kept free, so the last practice day is
+// two days before the test and the first possible one is tomorrow.
+function buildPlan(today, test, pace){
+  var avail = dayDiff(today, test) - 2;      // practice days available: tomorrow .. test-2
+  if (dayDiff(today, test) < 0) return {status:"past"};
+  if (avail < 1) return {status:"tooclose"};
+  var last = addDays(test, -2);
+  var tasks = TASKS.slice(), dropped = [];
+  // Short on time: up to two sittings a day, but never more than twelve
+  // doubled-up sittings in all. Drop the lowest-priority ones until it fits.
+  var capacity = Math.max(avail, Math.min(avail * 2, 12));
+  for (var pri = 3; pri >= 2 && tasks.length > capacity; pri--){
+    for (var i = tasks.length - 1; i >= 0 && tasks.length > capacity; i--){
+      if (tasks[i].pri === pri){ dropped.unshift(tasks[i]); tasks.splice(i, 1); }
+    }
+  }
+  while (tasks.length > capacity){ dropped.unshift(tasks.shift()); }   // under four days: earliest techniques go
+  var n = tasks.length, offsets = [];       // days before `last`, one per task, task n-1 first
+  // Preferred spacing for the chosen pace, working backwards from the test.
+  var gaps = {3:[2,2,3], 4:[2,2,2,1], 5:[1,1,1,2,2]}[pace] || [2,2,2,1];
+  var off = 0, k;
+  for (k = 0; k < n; k++){ offsets.push(off); off += gaps[k % gaps.length]; }
+  var span = offsets[n - 1];                // days the plan needs at this pace
+  var compressed = false;
+  if (span > avail - 1){                    // does not fit: spread evenly over what there is
+    compressed = true;
+    offsets = [];
+    if (n <= avail){
+      for (k = 0; k < n; k++) offsets.push(n === 1 ? 0 : Math.round(k * (avail - 1) / (n - 1)));
+    } else {                                // more sittings than days: some days get two
+      for (k = 0; k < n; k++) offsets.push(Math.floor(k * avail / n));
+    }
+  }
+  var byDate = {}, order = [];
+  for (k = 0; k < n; k++){
+    var t = tasks[n - 1 - k], d = addDays(last, -offsets[k]), key = d.getTime();
+    if (!byDate[key]){ byDate[key] = {date:d, tasks:[]}; order.push(key); }
+    byDate[key].tasks.unshift(t);
+  }
+  order.sort(function(a, b){ return a - b; });
+  var items = order.map(function(key){ return byDate[key]; });
+  return {status:"ok", items:items, dropped:dropped, compressed:compressed,
+          start:items[0].date, waitDays:dayDiff(today, items[0].date) - 1};
+}
+/* ---------- END PLAN LOGIC ---------- */
+
+(function(){
+  if (typeof document === "undefined") return;
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = "pm-isee-planner-v1";
+  var state = {}; try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
+  if (!state.done) state.done = {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmt(d){ return DOW[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate(); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function row(cls, when, sub, inner, id){
+    var box = id ? '<input type="checkbox" data-id="' + id + '"' + (state.done[id] ? " checked" : "") + ' aria-label="done">' : "<span></span>";
+    return '<li class="day ' + cls + (id && state.done[id] ? " done" : "") + '">' + box +
+      '<div class="when">' + when + (sub ? "<small>" + sub + "</small>" : "") + '</div><div class="what">' + inner + "</div></li>";
+  }
+  function taskHtml(t){
+    var cls = t.tag === "Practice test" ? "tag test" : (t.tag === "Review" ? "tag rev" : "tag");
+    return '<b><span class="' + cls + '">' + t.tag + "</span>" + esc(t.title) + ' <span class="mins">about ' + t.mins + " min</span></b><ul>" +
+      t.steps.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
+  }
+  function render(){
+    var out = $("out"), v = $("testdate").value;
+    if (!v){ out.innerHTML = '<p class="msg">Pick your test date above to see your plan.</p>'; return; }
+    var p = v.split("-"), test = new Date(+p[0], +p[1] - 1, +p[2]), now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var plan = buildPlan(today, test, +$("pace").value), h = "";
+    if (plan.status === "past"){ out.innerHTML = '<p class="msg warn">That date has already passed. Check the date on your Verification Letter.</p>'; return; }
+    if (plan.status === "tooclose"){
+      out.innerHTML = '<p class="msg warn">Your test is too close for a schedule. Reread the technique cards in your four session packets, get your things together (see Test day, below), and sleep.</p>'; return;
+    }
+    var total = 0, done = 0;
+    plan.items.forEach(function(it){ it.tasks.forEach(function(t){ total++; if (state.done[t.id]) done++; }); });
+    h += '<div class="card"><b>' + dayDiff(today, test) + " days until your test on " + fmt(test) + ".</b> ";
+    if (plan.waitDays > 0) h += "At this pace you start on <b>" + fmt(plan.start) + "</b>. Starting sooner is fine: do the first items early and keep the practice test for the last two weeks.";
+    else if (plan.compressed) h += "That is less time than the full plan wants, so the practice days are closer together than you chose.";
+    else h += "Your first practice day is " + fmt(plan.start) + ".";
+    h += '<div class="bar"><span style="width:' + (total ? Math.round(100 * done / total) : 0) + '%"></span></div><div class="pct">' + done + " of " + total + " done</div></div>";
+    if (plan.dropped.length){
+      h += '<p class="msg warn"><b>Short on time.</b> These are left out so the rest fits. Do them only if you find extra time: ' +
+        plan.dropped.map(function(t){ return esc(t.title); }).join(", ") + ".</p>";
+    }
+    h += '<ol class="plan">';
+    plan.items.forEach(function(it){
+      it.tasks.forEach(function(t, i){
+        h += row("", i === 0 ? fmt(it.date) : "", i === 0 ? dayDiff(it.date, test) + " days to go" : "also today", taskHtml(t), t.id);
+      });
+    });
+    h += row("fixed", fmt(addDays(test, -1)), "the day before", "<b>No new work.</b><ul><li>Pack your things tonight (see Test day, below).</li><li>Go to bed on time.</li></ul>", "");
+    h += row("test", fmt(test), "test day", "<b>The ISEE.</b> Scratch work on every question. Never leave a bubble blank.", "");
+    h += "</ol>";
+    out.innerHTML = h;
+  }
+  $("testdate").value = state.test || "";
+  if (state.pace) $("pace").value = state.pace;
+  $("testdate").addEventListener("change", function(){ state.test = this.value; save(); render(); });
+  $("pace").addEventListener("change", function(){ state.pace = this.value; save(); render(); });
+  $("print").addEventListener("click", function(){ window.print(); });
+  $("reset").addEventListener("click", function(){ state.done = {}; save(); render(); });
+  $("out").addEventListener("change", function(e){
+    var id = e.target && e.target.getAttribute && e.target.getAttribute("data-id");
+    if (!id) return;
+    if (e.target.checked) state.done[id] = 1; else delete state.done[id];
+    save(); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
